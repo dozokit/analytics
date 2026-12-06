@@ -322,7 +322,7 @@ async function addSite(req: Request, env: Env) {
 }
 
 async function checkSite(env: Env, id: string) {
-  return json(await env.DB.prepare("select max(ts) as last, count(*) as n from pageviews where site_id = ?").bind(id).first());
+  return json(await env.DB.prepare("select max(ts) as last from pageviews where site_id = ?").bind(id).first());
 }
 
 async function editSite(req: Request, env: Env, id: string) {
@@ -366,7 +366,7 @@ async function icon(url: URL) {
 }
 
 // This copy's release. Raise it with each tag on github.com/dozokit/analytics (v1.1.0) and its CHANGELOG.md entry.
-const VERSION = "1.3.4";
+const VERSION = "1.3.5";
 
 // This copy's random id and whether it checks for new versions, made on first use.
 async function install(env: Env) {

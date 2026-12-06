@@ -2,6 +2,11 @@
 
 How to update your copy: [dozokit.com/analytics/guide#updating](https://dozokit.com/analytics/guide#updating).
 
+## 1.3.5 – 2026-12-06
+
+- The Realtime page refreshes every 30 seconds instead of 5 and, with two new database indexes, reads only the last few minutes of visits instead of every visit. This keeps a busy dashboard within Cloudflare's free daily database reads.
+- Adding a site no longer counts all its visits while waiting for the first one.
+
 ## 1.3.4 – 2026-11-05
 
 - A password changed in Settings is checked within the free plan's 10 ms of computing per request. Your next sign-in updates it on its own and signs your other devices out once.

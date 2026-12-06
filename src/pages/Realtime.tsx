@@ -11,7 +11,7 @@ import { VisitorTag, visitorName } from "../components/Avatar";
 
 export function Realtime({ site, onOnline }: { site: Site; onOnline: (n: number) => void }) {
   const { params } = useParams();
-  const { data, error, reload } = useFetch<RealtimeData>(`/api/realtime?site=${site.id}`, { every: 5000 });
+  const { data, error, reload } = useFetch<RealtimeData>(`/api/realtime?site=${site.id}`, { every: 30000 });
   const [selected, setSelected] = useState<string | null>(null);
 
   const visitors = useMemo(() => {
